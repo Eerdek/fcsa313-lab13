@@ -24,12 +24,14 @@ jobs:
       - name: Install Pynguin + pytest
         run: |
           python -m pip install --upgrade pip
-          pip install "pynguin==0.37.0"
+          pip install "pynguin==0.48.0"
           pip install pytest pytest-cov
           echo "--- versions ---"
           python --version
           pynguin --version || true
           pytest --version
+          echo "--- pynguin help ---"
+          pynguin --help 2>&1 | head -60 || true
 
       - name: Generate tests with Pynguin (max-search-time 120s)
         env:
@@ -41,7 +43,6 @@ jobs:
             --module-name calc \
             --output-path tests_pynguin \
             --maximum-search-time 120 \
-            --assertion-generation MUTATION_ANALYSIS \
             -v 2>&1 | tee pynguin-run.txt || true
           echo "--- generated files ---"
           ls -la tests_pynguin || true
