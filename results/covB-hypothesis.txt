@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\THE_FEDzUP\hicheel\Программ хангамжийн чанарын баталгаа ба туршилт\lab13
+plugins: hypothesis-6.103.1, cov-7.1.0
+collected 13 items
+
+tests_hypothesis\test_properties.py ...........xx                        [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+======================= 11 passed, 2 xfailed in 12.58s ========================
