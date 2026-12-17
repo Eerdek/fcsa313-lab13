@@ -1,0 +1,129 @@
+# Command: python -m pytest tests_ai1/test_calc_ai1.py -q -rf --cov=calc --cov-branch --cov-report=term-missing
+........................................................................ [ 75%]
+......FFF.............F                                                  [100%]
+================================== FAILURES ===================================
+____________ test_total_score_out_of_range_raises[5-40.01-5-5-15] _____________
+
+att = 5, lab = 40.01, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            # ирц
+            (-1, 20, 5, 5, 15),
+            (10.01, 20, 5, 5, 15),
+            (11, 20, 5, 5, 15),
+            # лаб (спец: 0-40)
+            (5, -1, 5, 5, 15),
+            (5, 40.01, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 50, 5, 5, 15),
+            # сорил 1
+            (5, 20, -1, 5, 15),
+            (5, 20, 11, 5, 15),
+            # сорил 2
+            (5, 20, 5, -1, 15),
+            (5, 20, 5, 11, 15),
+            # шалгалт
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 30.01),
+            (5, 20, 5, 5, 31),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests_ai1\test_calc_ai1.py:183: Failed
+______________ test_total_score_out_of_range_raises[5-41-5-5-15] ______________
+
+att = 5, lab = 41, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            # ирц
+            (-1, 20, 5, 5, 15),
+            (10.01, 20, 5, 5, 15),
+            (11, 20, 5, 5, 15),
+            # лаб (спец: 0-40)
+            (5, -1, 5, 5, 15),
+            (5, 40.01, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 50, 5, 5, 15),
+            # сорил 1
+            (5, 20, -1, 5, 15),
+            (5, 20, 11, 5, 15),
+            # сорил 2
+            (5, 20, 5, -1, 15),
+            (5, 20, 5, 11, 15),
+            # шалгалт
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 30.01),
+            (5, 20, 5, 5, 31),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests_ai1\test_calc_ai1.py:183: Failed
+______________ test_total_score_out_of_range_raises[5-50-5-5-15] ______________
+
+att = 5, lab = 50, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            # ирц
+            (-1, 20, 5, 5, 15),
+            (10.01, 20, 5, 5, 15),
+            (11, 20, 5, 5, 15),
+            # лаб (спец: 0-40)
+            (5, -1, 5, 5, 15),
+            (5, 40.01, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 50, 5, 5, 15),
+            # сорил 1
+            (5, 20, -1, 5, 15),
+            (5, 20, 11, 5, 15),
+            # сорил 2
+            (5, 20, 5, -1, 15),
+            (5, 20, 5, 11, 15),
+            # шалгалт
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 30.01),
+            (5, 20, 5, 5, 31),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests_ai1\test_calc_ai1.py:183: Failed
+___________________ test_total_score_lab_above_40_rejected ____________________
+
+    def test_total_score_lab_above_40_rejected():
+        # Лаб 40-өөс их бол нийт оноо 100-аас хэтрэх тул ValueError байх ёстой
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests_ai1\test_calc_ai1.py:200: Failed
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+=========================== short test summary info ===========================
+FAILED tests_ai1/test_calc_ai1.py::test_total_score_out_of_range_raises[5-40.01-5-5-15]
+FAILED tests_ai1/test_calc_ai1.py::test_total_score_out_of_range_raises[5-41-5-5-15]
+FAILED tests_ai1/test_calc_ai1.py::test_total_score_out_of_range_raises[5-50-5-5-15]
+FAILED tests_ai1/test_calc_ai1.py::test_total_score_lab_above_40_rejected - F...
+4 failed, 91 passed in 0.53s

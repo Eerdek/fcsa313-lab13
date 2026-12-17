@@ -1,10 +1,51 @@
-....................                                                     [100%]
+# Command: python -m pytest tests_ai2/test_calc_ai2.py -q -rf --cov=calc --cov-branch --cov-report=term-missing
+.......................................................................F [ 88%]
+.......F.                                                                [100%]
+================================== FAILURES ===================================
+_________________ test_total_score_invalid_inputs[0-41-0-0-0] _________________
+
+att = 0, lab = 41, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            (-1, 0, 0, 0, 0),
+            (11, 0, 0, 0, 0),
+            (0, -1, 0, 0, 0),
+            (0, 41, 0, 0, 0),
+            (0, 0, -1, 0, 0),
+            (0, 0, 11, 0, 0),
+            (0, 0, 0, -1, 0),
+            (0, 0, 0, 11, 0),
+            (0, 0, 0, 0, -1),
+            (0, 0, 0, 0, 31),
+        ],
+    )
+    def test_total_score_invalid_inputs(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests_ai2\test_calc_ai2.py:202: Failed
+______________________ test_total_score_lab_limit_is_40 _______________________
+
+    def test_total_score_lab_limit_is_40():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests_ai2\test_calc_ai2.py:217: Failed
 =============================== tests coverage ================================
 ______________ coverage: platform win32, python 3.12.10-final-0 _______________
 
 Name      Stmts   Miss Branch BrPart  Cover   Missing
 -----------------------------------------------------
-calc.py      39      2     30      2    94%   63, 65
+calc.py      39      0     30      0   100%
 -----------------------------------------------------
-TOTAL        39      2     30      2    94%
-20 passed in 0.71s
+TOTAL        39      0     30      0   100%
+=========================== short test summary info ===========================
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_invalid_inputs[0-41-0-0-0]
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_limit_is_40 - Failed:...
+2 failed, 79 passed in 0.56s

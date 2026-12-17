@@ -1,103 +1,224 @@
-"""
-tests_ai2 — AI туслах #2-ийн үүсгэсэн pytest багц (класст суурилсан хэв маяг).
-Prompt: "Write thorough pytest tests for this module using test classes and
-pytest.approx for floats. Cover normal cases and error handling."
-
-ЭНЭ НЬ v2 — засварласан хувилбар. v1-д байсан hallucination-уудыг README-д бүртгэв.
-"""
 import pytest
 import calc
 
 
-class TestLetterGrade:
-    def test_typical_a(self):
-        assert calc.letter_grade(95) == "A"
+# ==========================================
+# letter_grade(score)
+# ==========================================
 
-    def test_typical_mid(self):
-        assert calc.letter_grade(75) == "C"
-
-    def test_fail(self):
-        assert calc.letter_grade(42) == "F"
-
-    def test_below_zero_raises(self):
-        with pytest.raises(ValueError):
-            calc.letter_grade(-5)
-
-    def test_above_hundred_raises(self):
-        # v1-д AI `match="must be between"` (англи) гэж бичсэн — мессеж монгол тул
-        # унасан (hallucination). Засвар: match-ийг хассан.
-        with pytest.raises(ValueError):
-            calc.letter_grade(120)
-
-
-class TestGpa:
-    def test_single(self):
-        assert calc.gpa([91]) == pytest.approx(4.0)
-
-    def test_mixed(self):
-        # B(3) + C(2) + D(1) = 6 / 3 = 2.0
-        assert calc.gpa([85, 75, 65]) == pytest.approx(2.0)
-
-    def test_empty_raises(self):
-        with pytest.raises(ValueError):
-            calc.gpa([])
+@pytest.mark.parametrize(
+    "score, expected",
+    [
+        (0, "F"),
+        (0.01, "F"),
+        (59.99, "F"),
+        (60, "D"),
+        (60.01, "D"),
+        (69.99, "D"),
+        (70, "C"),
+        (70.01, "C"),
+        (79.99, "C"),
+        (80, "B"),
+        (80.01, "B"),
+        (89.99, "B"),
+        (90, "A"),
+        (90.01, "A"),
+        (100, "A"),
+    ],
+)
+def test_letter_grade_boundaries(score, expected):
+    assert calc.letter_grade(score) == expected
 
 
-class TestScholarship:
-    def test_top(self):
-        assert calc.scholarship(3.9, 16, False) == 100
-
-    def test_mid(self):
-        assert calc.scholarship(3.5, 13, False) == 70
-
-    def test_low(self):
-        assert calc.scholarship(3.1, 8, False) == 50
-
-    def test_none(self):
-        assert calc.scholarship(2.5, 20, False) == 0
-
-    def test_violation_zeroes(self):
-        assert calc.scholarship(4.0, 20, True) == 0
-
-    def test_bad_gpa_raises(self):
-        with pytest.raises(ValueError):
-            calc.scholarship(5.0, 10, False)
-
-    def test_bad_credits_raises(self):
-        with pytest.raises(ValueError):
-            calc.scholarship(3.0, -3, False)
+@pytest.mark.parametrize("score", [-1, -0.01, 100.01, 101])
+def test_letter_grade_invalid_score(score):
+    with pytest.raises(ValueError):
+        calc.letter_grade(score)
 
 
-class TestTotalScore:
-    # ТЭМДЭГЛЭЛ: энэ багц total_score-ийг зөвхөн хүчинтэй мужид шалгасан тул
-    # lab 41..50-ийн нууц алдааг ХАРААГҮЙ (доорх дүгнэлт хэсгийг үз).
-    def test_min(self):
-        assert calc.total_score(0, 0, 0, 0, 0) == 0
+# ==========================================
+# gpa(scores)
+# ==========================================
 
-    def test_typical(self):
-        assert calc.total_score(8, 30, 7, 6, 25) == 76
+@pytest.mark.parametrize(
+    "scores, expected",
+    [
+        ([95], 4.0),
+        ([85], 3.0),
+        ([75], 2.0),
+        ([65], 1.0),
+        ([50], 0.0),
+        ([95, 85], 3.5),
+        ([95, 85, 75, 65, 50], 2.0),
+        ([100, 100, 100], 4.0),
+        ([0, 0, 0], 0.0),
+    ],
+)
+def test_gpa_valid_scores(scores, expected):
+    assert calc.gpa(scores) == pytest.approx(expected)
 
-    def test_max_valid(self):
-        assert calc.total_score(10, 40, 10, 10, 30) == 100
 
-    def test_negative_attendance_raises(self):
-        with pytest.raises(ValueError):
-            calc.total_score(-1, 20, 5, 5, 10)
-
-    def test_exam_too_high_raises(self):
-        with pytest.raises(ValueError):
-            calc.total_score(5, 20, 5, 5, 40)
+def test_gpa_empty_list():
+    with pytest.raises(ValueError):
+        calc.gpa([])
 
 
-class TestTotalScoreIteration:
-    # ХАМРАЛТААР ДАВТАЛТ (Лекц 13-ын мөчлөг): v1-д дутуу байсан мөр 63 (lab-ийн
-    # ValueError) ба 65 (quiz-ийн ValueError)-ийг хаахаар AI-д нэмэлт тест бичүүлэв.
-    # АНХААР: энэ нь хамралтыг 100% болгодог ч lab=41..50 нууц алдааг БАС олохгүй —
-    # учир нь lab=60 нь код дээр ч (>50) алдаа шиддэг. Хамралт ≠ алдаа олдоц.
-    def test_lab_way_too_high_raises(self):
-        with pytest.raises(ValueError):
-            calc.total_score(5, 60, 5, 5, 15)   # lab=60 > 50 → мөр 63
+@pytest.mark.parametrize(
+    "scores",
+    [
+        [-1],
+        [101],
+        [90, -0.01],
+        [90, 100.01],
+    ],
+)
+def test_gpa_invalid_scores(scores):
+    with pytest.raises(ValueError):
+        calc.gpa(scores)
 
-    def test_quiz2_too_high_raises(self):
-        with pytest.raises(ValueError):
-            calc.total_score(5, 20, 5, 11, 15)   # quiz2=11 > 10 → мөр 65
+
+# ==========================================
+# scholarship(gpa_val, credits, has_violation)
+# ==========================================
+
+@pytest.mark.parametrize(
+    "gpa_val, credits, violation, expected",
+    [
+        # Зөрчилтэй тохиолдол
+        (4.0, 20, True, 0),
+        (3.8, 15, True, 0),
+        (3.0, 12, True, 0),
+
+        # 100% тэтгэлэг
+        (3.8, 15, False, 100),
+        (4.0, 20, False, 100),
+        (3.8, 16, False, 100),
+        (3.99, 15, False, 100),
+
+        # 70% тэтгэлэг
+        (3.4, 12, False, 70),
+        (3.4, 15, False, 70),
+        (3.79, 14, False, 70),
+        (3.79, 12, False, 70),
+
+        # 50% тэтгэлэг
+        (3.0, 0, False, 50),
+        (3.0, 12, False, 50),
+        (3.39, 11, False, 50),
+        (3.79, 11, False, 50),
+
+        # Тэтгэлэггүй
+        (0, 0, False, 0),
+        (2.99, 20, False, 0),
+        (2.0, 15, False, 0),
+    ],
+)
+def test_scholarship_valid_cases(
+    gpa_val, credits, violation, expected
+):
+    assert calc.scholarship(
+        gpa_val, credits, violation
+    ) == expected
+
+
+@pytest.mark.parametrize(
+    "gpa_val, credits",
+    [
+        (-0.01, 15),
+        (4.01, 15),
+        (3.5, -1),
+        (-1, -1),
+    ],
+)
+def test_scholarship_invalid_inputs(gpa_val, credits):
+    with pytest.raises(ValueError):
+        calc.scholarship(gpa_val, credits, False)
+
+
+@pytest.mark.parametrize(
+    "gpa_val, credits, expected",
+    [
+        (0, 0, 0),
+        (4, 0, 100 if False else 50),
+        (4, 15, 100),
+        (3.4, 12, 70),
+        (3.0, 0, 50),
+    ],
+)
+def test_scholarship_exact_boundaries(
+    gpa_val, credits, expected
+):
+    assert calc.scholarship(
+        gpa_val, credits, False
+    ) == expected
+
+
+# ==========================================
+# total_score(att, lab, quiz1, quiz2, exam)
+# ==========================================
+
+@pytest.mark.parametrize(
+    "att, lab, quiz1, quiz2, exam, expected",
+    [
+        (0, 0, 0, 0, 0, 0),
+        (10, 40, 10, 10, 30, 100),
+        (5, 20, 5, 5, 15, 50),
+        (10, 0, 0, 0, 0, 10),
+        (0, 40, 0, 0, 0, 40),
+        (0, 0, 10, 0, 0, 10),
+        (0, 0, 0, 10, 0, 10),
+        (0, 0, 0, 0, 30, 30),
+    ],
+)
+def test_total_score_valid_cases(
+    att, lab, quiz1, quiz2, exam, expected
+):
+    result = calc.total_score(
+        att, lab, quiz1, quiz2, exam
+    )
+
+    assert result == expected
+    assert 0 <= result <= 100
+
+
+@pytest.mark.parametrize(
+    "att, lab, quiz1, quiz2, exam",
+    [
+        (-1, 0, 0, 0, 0),
+        (11, 0, 0, 0, 0),
+        (0, -1, 0, 0, 0),
+        (0, 41, 0, 0, 0),
+        (0, 0, -1, 0, 0),
+        (0, 0, 11, 0, 0),
+        (0, 0, 0, -1, 0),
+        (0, 0, 0, 11, 0),
+        (0, 0, 0, 0, -1),
+        (0, 0, 0, 0, 31),
+    ],
+)
+def test_total_score_invalid_inputs(
+    att, lab, quiz1, quiz2, exam
+):
+    with pytest.raises(ValueError):
+        calc.total_score(att, lab, quiz1, quiz2, exam)
+
+
+# ==========================================
+# Regression / Specification tests
+# ==========================================
+
+def test_total_score_maximum_is_100():
+    result = calc.total_score(10, 40, 10, 10, 30)
+
+    assert result == 100
+
+
+def test_total_score_lab_limit_is_40():
+    with pytest.raises(ValueError):
+        calc.total_score(0, 41, 0, 0, 0)
+
+
+def test_total_score_never_exceeds_100():
+    result = calc.total_score(10, 40, 10, 10, 30)
+
+    assert result <= 100
