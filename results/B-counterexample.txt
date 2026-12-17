@@ -1,16 +1,19 @@
+# Command: python -m pytest tests_hypothesis -p no:cacheprovider --runxfail -q -k "within_0_100 or out_of_spec_lab"
+# (--runxfail disables the xfail(strict) markers so the real Falsifying example is shown; the .hypothesis cache was deleted first)
 FF                                                                       [100%]
 ================================== FAILURES ===================================
 ____________________ test_total_score_result_within_0_100 _____________________
 
-    @given(lab=st.integers(min_value=0, max_value=50))
->   def test_total_score_result_within_0_100(lab):
+    @pytest.mark.xfail(strict=True, reason="SEEDED BUG: total_score accepts lab up to 50, result can exceed 100 (spec max lab=40)")
+>   @given(lab=st.integers(min_value=0, max_value=50))
                    ^^^
 
-demo_bug.py:5: 
+tests_hypothesis\test_properties.py:147: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 lab = 41
 
+    @pytest.mark.xfail(strict=True, reason="SEEDED BUG: total_score accepts lab up to 50, result can exceed 100 (spec max lab=40)")
     @given(lab=st.integers(min_value=0, max_value=50))
     def test_total_score_result_within_0_100(lab):
         result = calc.total_score(10, lab, 10, 10, 30)
@@ -20,22 +23,22 @@ E       Falsifying example: test_total_score_result_within_0_100(
 E           lab=41,
 E       )
 
-demo_bug.py:7: AssertionError
+tests_hypothesis\test_properties.py:150: AssertionError
 __________________ test_total_score_rejects_out_of_spec_lab ___________________
 
-    @given(lab=st.integers(min_value=-5, max_value=60))
->   def test_total_score_rejects_out_of_spec_lab(lab):
+    @pytest.mark.xfail(strict=True, reason="SEEDED BUG: total_score does not reject lab in 41..50 (spec says lab max 40)")
+>   @given(lab=st.integers(min_value=-5, max_value=60))
                    ^^^
 
-demo_bug.py:10: 
+tests_hypothesis\test_properties.py:157: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 lab = 41
 
+    @pytest.mark.xfail(strict=True, reason="SEEDED BUG: total_score does not reject lab in 41..50 (spec says lab max 40)")
     @given(lab=st.integers(min_value=-5, max_value=60))
     def test_total_score_rejects_out_of_spec_lab(lab):
-        from hypothesis import assume
-        assume(lab < 0 or lab > 40)
+        assume(lab < 0 or lab > 40)  # спекээс гаднах lab
 >       with pytest.raises(ValueError):
              ^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE ValueError
@@ -44,11 +47,11 @@ E           lab=41,
 E       )
 E       Explanation:
 E           These lines were always and only run by failing examples:
-E               calc.py:64
-E               venv\Lib\site-packages\_pytest\raises.py:696
+E               C:\THE_FEDzUP\hicheel\Программ хангамжийн чанарын баталгаа ба туршилт\lab13\calc.py:64
+E               C:\THE_FEDzUP\hicheel\Программ хангамжийн чанарын баталгаа ба туршилт\lab13\venv\Lib\site-packages\_pytest\raises.py:696
 
-demo_bug.py:13: Failed
+tests_hypothesis\test_properties.py:160: Failed
 =========================== short test summary info ===========================
-FAILED demo_bug.py::test_total_score_result_within_0_100 - assert 101 <= 100
-FAILED demo_bug.py::test_total_score_rejects_out_of_spec_lab - Failed: DID NO...
-2 failed in 1.03s
+FAILED tests_hypothesis/test_properties.py::test_total_score_result_within_0_100
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_out_of_spec_lab
+2 failed, 11 deselected in 0.75s
