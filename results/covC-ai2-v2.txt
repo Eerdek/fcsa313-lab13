@@ -1,4 +1,43 @@
-......................                                                   [100%]
+# Command: python -m pytest tests_ai2/test_calc_ai2_v2.py -q -rf --cov=calc --cov-branch --cov-report=term-missing
+........................................................................ [ 79%]
+............F......                                                      [100%]
+================================== FAILURES ===================================
+_______________ test_total_score_invalid_inputs[0-40.01-0-0-0] ________________
+
+att = 0, lab = 40.01, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            # Attendance boundaries
+            (-0.01, 0, 0, 0, 0),
+            (10.01, 0, 0, 0, 0),
+    
+            # Lab boundaries
+            (0, -0.01, 0, 0, 0),
+            (0, 40.01, 0, 0, 0),
+    
+            # Quiz 1 boundaries
+            (0, 0, -0.01, 0, 0),
+            (0, 0, 10.01, 0, 0),
+    
+            # Quiz 2 boundaries
+            (0, 0, 0, -0.01, 0),
+            (0, 0, 0, 10.01, 0),
+    
+            # Exam boundaries
+            (0, 0, 0, 0, -0.01),
+            (0, 0, 0, 0, 30.01),
+        ],
+    )
+    def test_total_score_invalid_inputs(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests_ai2\test_calc_ai2_v2.py:234: Failed
 =============================== tests coverage ================================
 ______________ coverage: platform win32, python 3.12.10-final-0 _______________
 
@@ -7,4 +46,6 @@ Name      Stmts   Miss Branch BrPart  Cover   Missing
 calc.py      39      0     30      0   100%
 -----------------------------------------------------
 TOTAL        39      0     30      0   100%
-22 passed in 0.72s
+=========================== short test summary info ===========================
+FAILED tests_ai2/test_calc_ai2_v2.py::test_total_score_invalid_inputs[0-40.01-0-0-0]
+1 failed, 90 passed in 0.54s

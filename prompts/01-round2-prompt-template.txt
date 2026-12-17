@@ -1,0 +1,10 @@
+Чиний өгсөн test_calc.py-г calc.py дээр ажиллуулсан үр дүн (pytest --cov=calc --cov-branch):
+
+2 failed, 79 passed
+calc.py  Stmts 39  Miss 0  Branch 30  BrPart 0  Cover 100%
+FAILED test_calc.py::test_total_score_invalid_inputs[0-41-0-0-0] - Failed: DID NOT RAISE ValueError
+FAILED test_calc.py::test_total_score_lab_limit_is_40 - Failed: DID NOT RAISE ValueError
+
+1) Эдгээр 2 уналт тестийн алдаа уу, эсвэл calc.py-ийн алдаа уу? Спецификацид тулгуурлан тайлбарла.
+2) Coverage 100% болсон ч тестүүдийн аль нь алдааг илрүүлэх чадваргүй (сул oracle, давхардсан, утгагүй) вэ? Сайжруул.
+3) Шаардлагатай бол calc.py-ийн зассан мөрийг санал болго, мөн сайжруулсан бүтэн test_calc.py-г дахин өг.

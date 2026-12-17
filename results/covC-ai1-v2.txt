@@ -1,0 +1,217 @@
+# Command: python -m pytest tests_ai1/test_calc_ai1_v2.py -q -rf --cov=calc --cov-branch --cov-report=term-missing
+....................................................................FFFF [ 84%]
+..........FFF                                                            [100%]
+================================== FAILURES ===================================
+____________ test_total_score_out_of_range_raises[5-40.01-5-5-15] _____________
+
+att = 5, lab = 40.01, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            # ирц 0-10
+            (-EPS, 20, 5, 5, 15),
+            (10 + EPS, 20, 5, 5, 15),
+            # лаб 0-40 (спец) — 40-50 мужийг бүрэн хамруулсан
+            (5, -EPS, 5, 5, 15),
+            (5, 40 + EPS, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 45, 5, 5, 15),
+            (5, 50, 5, 5, 15),
+            (5, 50 + EPS, 5, 5, 15),
+            # сорил 1: 0-10
+            (5, 20, -EPS, 5, 15),
+            (5, 20, 10 + EPS, 5, 15),
+            # сорил 2: 0-10
+            (5, 20, 5, -EPS, 15),
+            (5, 20, 5, 10 + EPS, 15),
+            # шалгалт 0-30
+            (5, 20, 5, 5, -EPS),
+            (5, 20, 5, 5, 30 + EPS),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests_ai1\test_calc_ai1_v2.py:180: Failed
+______________ test_total_score_out_of_range_raises[5-41-5-5-15] ______________
+
+att = 5, lab = 41, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            # ирц 0-10
+            (-EPS, 20, 5, 5, 15),
+            (10 + EPS, 20, 5, 5, 15),
+            # лаб 0-40 (спец) — 40-50 мужийг бүрэн хамруулсан
+            (5, -EPS, 5, 5, 15),
+            (5, 40 + EPS, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 45, 5, 5, 15),
+            (5, 50, 5, 5, 15),
+            (5, 50 + EPS, 5, 5, 15),
+            # сорил 1: 0-10
+            (5, 20, -EPS, 5, 15),
+            (5, 20, 10 + EPS, 5, 15),
+            # сорил 2: 0-10
+            (5, 20, 5, -EPS, 15),
+            (5, 20, 5, 10 + EPS, 15),
+            # шалгалт 0-30
+            (5, 20, 5, 5, -EPS),
+            (5, 20, 5, 5, 30 + EPS),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests_ai1\test_calc_ai1_v2.py:180: Failed
+______________ test_total_score_out_of_range_raises[5-45-5-5-15] ______________
+
+att = 5, lab = 45, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            # ирц 0-10
+            (-EPS, 20, 5, 5, 15),
+            (10 + EPS, 20, 5, 5, 15),
+            # лаб 0-40 (спец) — 40-50 мужийг бүрэн хамруулсан
+            (5, -EPS, 5, 5, 15),
+            (5, 40 + EPS, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 45, 5, 5, 15),
+            (5, 50, 5, 5, 15),
+            (5, 50 + EPS, 5, 5, 15),
+            # сорил 1: 0-10
+            (5, 20, -EPS, 5, 15),
+            (5, 20, 10 + EPS, 5, 15),
+            # сорил 2: 0-10
+            (5, 20, 5, -EPS, 15),
+            (5, 20, 5, 10 + EPS, 15),
+            # шалгалт 0-30
+            (5, 20, 5, 5, -EPS),
+            (5, 20, 5, 5, 30 + EPS),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests_ai1\test_calc_ai1_v2.py:180: Failed
+______________ test_total_score_out_of_range_raises[5-50-5-5-15] ______________
+
+att = 5, lab = 50, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            # ирц 0-10
+            (-EPS, 20, 5, 5, 15),
+            (10 + EPS, 20, 5, 5, 15),
+            # лаб 0-40 (спец) — 40-50 мужийг бүрэн хамруулсан
+            (5, -EPS, 5, 5, 15),
+            (5, 40 + EPS, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 45, 5, 5, 15),
+            (5, 50, 5, 5, 15),
+            (5, 50 + EPS, 5, 5, 15),
+            # сорил 1: 0-10
+            (5, 20, -EPS, 5, 15),
+            (5, 20, 10 + EPS, 5, 15),
+            # сорил 2: 0-10
+            (5, 20, 5, -EPS, 15),
+            (5, 20, 5, 10 + EPS, 15),
+            # шалгалт 0-30
+            (5, 20, 5, 5, -EPS),
+            (5, 20, 5, 5, 30 + EPS),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests_ai1\test_calc_ai1_v2.py:180: Failed
+_____________ test_total_score_invariant_never_exceeds_100[40.01] _____________
+
+lab = 40.01
+
+    @pytest.mark.parametrize("lab", [0, 20, 40, 40 + EPS, 45, 50])
+    def test_total_score_invariant_never_exceeds_100(lab):
+        """
+        Спец: «Буцаах утга ҮРГЭЛЖ 0-100».
+        Бусад талбар дээд утгатай үед функц оролтыг татгалзах (ValueError)
+        ЭСВЭЛ 0..100 утга буцаах ёстой — 100-аас их утга буцаавал алдаа.
+        """
+        try:
+            result = calc.total_score(10, lab, 10, 10, 30)
+        except ValueError:
+            return
+>       assert 0 <= result <= 100, f"lab={lab} үед нийт {result} > 100"
+E       AssertionError: lab=40.01 үед нийт 100.00999999999999 > 100
+E       assert 100.00999999999999 <= 100
+
+tests_ai1\test_calc_ai1_v2.py:195: AssertionError
+______________ test_total_score_invariant_never_exceeds_100[45] _______________
+
+lab = 45
+
+    @pytest.mark.parametrize("lab", [0, 20, 40, 40 + EPS, 45, 50])
+    def test_total_score_invariant_never_exceeds_100(lab):
+        """
+        Спец: «Буцаах утга ҮРГЭЛЖ 0-100».
+        Бусад талбар дээд утгатай үед функц оролтыг татгалзах (ValueError)
+        ЭСВЭЛ 0..100 утга буцаах ёстой — 100-аас их утга буцаавал алдаа.
+        """
+        try:
+            result = calc.total_score(10, lab, 10, 10, 30)
+        except ValueError:
+            return
+>       assert 0 <= result <= 100, f"lab={lab} үед нийт {result} > 100"
+E       AssertionError: lab=45 үед нийт 105 > 100
+E       assert 105 <= 100
+
+tests_ai1\test_calc_ai1_v2.py:195: AssertionError
+______________ test_total_score_invariant_never_exceeds_100[50] _______________
+
+lab = 50
+
+    @pytest.mark.parametrize("lab", [0, 20, 40, 40 + EPS, 45, 50])
+    def test_total_score_invariant_never_exceeds_100(lab):
+        """
+        Спец: «Буцаах утга ҮРГЭЛЖ 0-100».
+        Бусад талбар дээд утгатай үед функц оролтыг татгалзах (ValueError)
+        ЭСВЭЛ 0..100 утга буцаах ёстой — 100-аас их утга буцаавал алдаа.
+        """
+        try:
+            result = calc.total_score(10, lab, 10, 10, 30)
+        except ValueError:
+            return
+>       assert 0 <= result <= 100, f"lab={lab} үед нийт {result} > 100"
+E       AssertionError: lab=50 үед нийт 110 > 100
+E       assert 110 <= 100
+
+tests_ai1\test_calc_ai1_v2.py:195: AssertionError
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+=========================== short test summary info ===========================
+FAILED tests_ai1/test_calc_ai1_v2.py::test_total_score_out_of_range_raises[5-40.01-5-5-15]
+FAILED tests_ai1/test_calc_ai1_v2.py::test_total_score_out_of_range_raises[5-41-5-5-15]
+FAILED tests_ai1/test_calc_ai1_v2.py::test_total_score_out_of_range_raises[5-45-5-5-15]
+FAILED tests_ai1/test_calc_ai1_v2.py::test_total_score_out_of_range_raises[5-50-5-5-15]
+FAILED tests_ai1/test_calc_ai1_v2.py::test_total_score_invariant_never_exceeds_100[40.01]
+FAILED tests_ai1/test_calc_ai1_v2.py::test_total_score_invariant_never_exceeds_100[45]
+FAILED tests_ai1/test_calc_ai1_v2.py::test_total_score_invariant_never_exceeds_100[50]
+7 failed, 78 passed in 0.59s

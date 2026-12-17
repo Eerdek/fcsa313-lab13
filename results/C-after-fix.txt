@@ -1,0 +1,9 @@
+# Check: both AIs proposed the same fix (calc.py line 62: 'lab > 50' -> 'lab > 40').
+# The fix was applied ONLY to a temporary copy; the repo calc.py is UNCHANGED (seeded bug kept).
+# Command (in temp dir with fixed calc.py + copies of tests_ai1, tests_ai2): python -m pytest tests_ai1 tests_ai2 -q
+........................................................................ [ 20%]
+........................................................................ [ 40%]
+........................................................................ [ 61%]
+........................................................................ [ 81%]
+................................................................         [100%]
+352 passed in 0.75s
